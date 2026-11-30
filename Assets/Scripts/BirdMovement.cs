@@ -17,17 +17,21 @@ public class BirdMovement : MonoBehaviour
 
     void Update()
     {
-        if (Keyboard.current.spaceKey.wasPressedThisFrame || Mouse.current.leftButton.wasPressedThisFrame || Keyboard.current.wKey.wasPressedThisFrame)
+        if (
+            Keyboard.current.spaceKey.wasPressedThisFrame
+            || Mouse.current.leftButton.wasPressedThisFrame
+            || Keyboard.current.wKey.wasPressedThisFrame
+        )
         {
             Asked = true;
         }
-        if(Keyboard.current.rKey.wasPressedThisFrame)
+        if (Keyboard.current.rKey.wasPressedThisFrame)
         {
             Time.timeScale = 1f;
             SceneManager.LoadScene("SampleScene");
         }
-        
     }
+
     void FixedUpdate()
     {
         if (Asked)
@@ -45,5 +49,10 @@ public class BirdMovement : MonoBehaviour
             text.text = "Game Over";
             Time.timeScale = 0f;
         }
+        else if (other.gameObject.CompareTag("wall"))
+        {
+            text.text = "Game Over";
+            Time.timeScale = 0f;
+        }
     }
-}   
+}

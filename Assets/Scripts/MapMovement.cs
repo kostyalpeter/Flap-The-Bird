@@ -9,5 +9,9 @@ public class MapMovement : MonoBehaviour
     {
         gameObject.transform.position -= new Vector3(speed, 0, 0) * Time.deltaTime;
 
+        if(gameObject.transform.position.x < -10)
+        {
+            Destroy(gameObject);
+        }
     }
     }
